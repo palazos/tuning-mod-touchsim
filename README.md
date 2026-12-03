@@ -1,25 +1,15 @@
-# tuning-mod-touchsim
+# Touch Screen Simulation
 
-Winlator Tuning **Touch Screen Simulation** module (Modularization Context v3).
+Winlator Tuning includes touch controls with gestures to zoom in, zoom out and drag select, and other inputs for RTS games or similar, with no need of on-screen controllers. Just as if it was a native Android game.
 
-## Dual purpose
+<img src="docs/touchscreen.gif" width="650">
 
-1. **Development / sync** — Kotlin implementation of absolute touch-to-pointer for strategy games.
-2. **On-demand install** — users install `touchsim-module.zip` from GitHub Releases via **Tuning Modules**.
+Turns the screen into a mouse for games that have no touch support. A finger moves the pointer to the exact spot you touch.
 
-## Installable package (`touchsim-module.zip`)
+Touch Screen, Autoclick, and the button sit together in the Controls sidebar, under Relative Mouse.
 
-```
-module.json
-runtime.jar          # classes.dex (TouchSimSession, TouchSimSidebar, plugin)
-```
-
-No native libraries. Layout IDs (`LLTouchSim`, switches, SeekBar) stay in the product APK; the module attaches via `findViewById` when installed.
-
-Package version stays **0.1.0** unless the product explicitly bumps it.
-
-## Product wiring
-
-- Catalog id: `touchsim`
-- Install path: `files/tuning-modules/touchsim/`
-- APK keeps SPI (`touchsim-api`) and `TouchSimBridge` only
+- Autoclick on: a short tap is a click. Keep the finger down and move it, and the pointer follows with the selected button held, so you can drag or box-select.
+- Autoclick off: the finger only moves the pointer. If you keep it down and then move it, the button goes down and the rest of the movement is a drag. A short tap does not click. A finger that stays still does not press the button, so the view does not move. Letting go after a short hold, without moving, is a click.
+- The button can be Left or Right.
+- Two fingers held down keep the other button pressed, and dragging them moves the pointer. With Left selected, that drag uses the right button. With Right selected, it uses the left button.
+- Two fingers that land together also scroll. Opening them is wheel back, closing them is wheel forward. Invert Scroll flips that direction. Scroll Sensitivity is a bar in the same panel, from slower to faster.
